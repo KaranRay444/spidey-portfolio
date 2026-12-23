@@ -18,7 +18,8 @@ export const Projects = () => {
       description:
         'Sales analytics system with CSV import, row-level validation with an import_errors table, analytics REST APIs and a chart dashboard, backed by PostgreSQL with automated tests and CI.',
       tags: ['Node.js', 'Express', 'PostgreSQL', 'CSV Import', 'REST APIs'],
-      link: 'https://github.com/KaranRay444/sales-analytics-api',
+      link: 'https://sales.karanrajbhar.in',
+      caseStudy: '/projects/sales-analytics-api.html',
     },
     {
       title: 'Cozio',
@@ -26,6 +27,7 @@ export const Projects = () => {
         'Full-stack listings web application with authentication, listings management and a MongoDB-backed data layer, deployed and running in production on Render.',
       tags: ['Node.js', 'Express', 'MongoDB', 'EJS', 'Auth'],
       link: 'https://cozio.onrender.com/',
+      caseStudy: '/projects/cozio.html',
     },
     {
       title: 'LanCall',
@@ -33,6 +35,7 @@ export const Projects = () => {
         'Local-network IP calling app connecting phones, Windows and the web on the same network, with inline photos and honest delivery status. Built and tested locally.',
       tags: ['JavaScript', 'WebSockets', 'Networking'],
       link: 'https://github.com/KaranRay444',
+      caseStudy: '/projects/lancall.html',
     },
   ];
 
@@ -177,6 +180,28 @@ export const Projects = () => {
                 </span>
               ))}
             </div>
+
+            {/* Case study link */}
+            <span
+              role="link"
+              tabIndex={0}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                window.location.href = project.caseStudy;
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  window.location.href = project.caseStudy;
+                }
+              }}
+              className="mt-4 inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-widest text-[#a31515] hover:underline"
+            >
+              Read case study
+              <span aria-hidden="true">→</span>
+            </span>
           </a>
         ))}
       </div>

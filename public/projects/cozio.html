@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cozio — Full-Stack Listings App | Karan Rajbhar (karanray444)</title>
+<meta name="description" content="Case study: Cozio, a full-stack listings web application by Karan Rajbhar (karanray444) — Node.js, Express, MongoDB and Passport.js authentication, deployed and running in production on Render." />
+<meta name="author" content="Karan Rajbhar" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://karanrajbhar.in/projects/cozio.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Karan Rajbhar" />
+<meta property="og:title" content="Cozio — Full-Stack Listings App — Karan Rajbhar" />
+<meta property="og:description" content="Case study: Cozio, a full-stack listings web application by Karan Rajbhar (karanray444) — Node.js, Express, MongoDB and Passport.js authentication, deployed and running in production on Render." />
+<meta property="og:url" content="https://karanrajbhar.in/projects/cozio.html" />
+<meta property="og:image" content="https://karanrajbhar.in/og-image.jpg" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Cozio — Full-Stack Listings App",
+  "description": "Case study: Cozio, a full-stack listings web application by Karan Rajbhar (karanray444) — Node.js, Express, MongoDB and Passport.js authentication, deployed and running in production on Render.",
+  "url": "https://karanrajbhar.in/projects/cozio.html",
+  "applicationCategory": "WebApplication",
+  "author": {
+    "@type": "Person",
+    "name": "Karan Rajbhar",
+    "alternateName": "karanray444",
+    "url": "https://karanrajbhar.in/"
+  }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#14141c; --muted:#55565f; --accent:#a31515; --bg:#fafafa; --card:#fff; --line:#e6e6ea; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+         line-height:1.65; }
+  header { background:#0a0a12; color:#fff; padding:18px 20px; }
+  header .wrap { max-width:820px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+  header a { color:#fff; text-decoration:none; font-weight:700; }
+  header nav a { font-weight:500; opacity:.85; margin-left:18px; font-size:14px; }
+  header nav a:hover { opacity:1; }
+  main { max-width:820px; margin:0 auto; padding:40px 20px 64px; }
+  .kicker { color:var(--accent); font-weight:800; text-transform:uppercase; letter-spacing:.18em; font-size:12px; }
+  h1 { font-size:clamp(28px,5vw,42px); line-height:1.15; margin:10px 0 14px; letter-spacing:-.02em; }
+  .lede { font-size:18px; color:var(--muted); margin:0 0 26px; }
+  .meta { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 30px; padding:0; list-style:none; }
+  .meta li { background:var(--card); border:1px solid var(--line); border-radius:999px; padding:5px 13px; font-size:13px; font-weight:600; }
+  h2 { font-size:22px; margin:36px 0 10px; letter-spacing:-.01em; }
+  p, li { color:#2b2b33; }
+  ul { padding-left:20px; }
+  li { margin:6px 0; }
+  .links { display:flex; flex-wrap:wrap; gap:12px; margin:30px 0 6px; }
+  .btn { display:inline-block; padding:11px 20px; border-radius:10px; font-weight:700; font-size:14px; text-decoration:none; }
+  .btn.primary { background:var(--accent); color:#fff; }
+  .btn.ghost { background:var(--card); color:var(--ink); border:1px solid var(--line); }
+  code { background:#f0f0f3; padding:1px 6px; border-radius:5px; font-size:.92em; }
+  footer { border-top:1px solid var(--line); padding:26px 20px 40px; }
+  footer .wrap { max-width:820px; margin:0 auto; display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; font-size:14px; color:var(--muted); }
+  footer a { color:var(--ink); font-weight:600; text-decoration:none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="https://karanrajbhar.in/">Karan Rajbhar</a>
+    <nav>
+      <a href="https://karanrajbhar.in/#projects">Projects</a>
+      <a href="https://github.com/KaranRay444" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/karanray444/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="kicker">Project case study</p>
+  <h1>Cozio — Full-Stack Listings App</h1>
+  <p class="lede">A complete listings web application with authentication and a MongoDB data layer, built end to end and running in production.</p>
+  <ul class="meta"><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Passport.js</li><li>EJS</li><li>Live on Render</li></ul>
+  <div class="links"><a class="btn primary" href="https://cozio.onrender.com/" target="_blank" rel="noopener noreferrer">Open live app</a><a class="btn ghost" href="https://github.com/KaranRay444/cozio" target="_blank" rel="noopener noreferrer">View code on GitHub</a></div>
+
+  <h2>The problem</h2>
+  <p>I wanted one full-stack project that covers the complete life of a web
+  application — authentication, database design, server-rendered pages,
+  deployment and keeping it alive in production — instead of another
+  tutorial clone that never leaves localhost.</p>
+
+  <h2>What it does</h2>
+  <ul>
+    <li><strong>Listings marketplace.</strong> Users can browse listings and
+    publish their own, with the data stored in MongoDB.</li>
+    <li><strong>Authentication.</strong> Account creation and login built on
+    Passport.js with session handling, so publishing and managing listings
+    is tied to a real user.</li>
+    <li><strong>Server-rendered UI.</strong> EJS templates with Bootstrap,
+    keeping the frontend simple and fast while the backend does the work.</li>
+    <li><strong>Live in production.</strong> Deployed on Render and running
+    publicly, which means real uptime, real cold starts and real database
+    connections to manage.</li>
+  </ul>
+
+  <h2>Engineering choices</h2>
+  <ul>
+    <li>Node.js and Express with REST-style routes, MongoDB for flexible
+    listing documents, and environment-based configuration so secrets never
+    touch the repository.</li>
+    <li>When the deployment broke, I debugged it the way production issues
+    actually get solved: read the logs, isolate the failing layer, fix,
+    redeploy and verify the health endpoint — not guesswork.</li>
+  </ul>
+
+  <h2>What I learned</h2>
+  <p>Shipping is a skill of its own. Environment variables, database
+  connection strings, platform limits and empty production databases taught
+  me more about backend work than any single feature did. Cozio is the
+  project that made deployment feel routine instead of scary.</p>
+
+</main>
+<footer>
+  <div class="wrap">
+    <span>Karan Rajbhar (karanray444) — Data Analyst &amp; Backend Developer, Surat, Gujarat.</span>
+    <a href="https://karanrajbhar.in/">Back to portfolio</a>
+  </div>
+</footer>
+</body>
+</html>
