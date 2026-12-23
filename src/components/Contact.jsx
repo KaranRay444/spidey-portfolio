@@ -12,7 +12,6 @@ export const Contact = () => {
   const webRef = useRef(null);
   const formCardRef = useRef(null);
   const spiderRef = useRef(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
@@ -60,44 +59,58 @@ export const Contact = () => {
     return () => ctx.revert();
   }, []);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     const form = e.target;
     const formData = new FormData(form);
     if (formData.get('_honey')) return; // honeypot: silently drop bots
-    setIsSubmitting(true);
-    setErrorMessage('');
-    try {
-      const res = await fetch('https://formsubmit.co/ajax/karanray444@muse.ai', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          name: formData.get('name'),
-          email: formData.get('email'),
-          subject: formData.get('subject') || `Portfolio message from ${formData.get('name')}`,
-          message: formData.get('message'),
-          _subject: `Portfolio message from ${formData.get('name')}`,
-          _template: 'table',
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && (data.success === 'true' || data.success === true)) {
-        setSubmitted(true);
-        form.reset();
-      } else if ((data.message || '').toLowerCase().includes('activation')) {
-        setErrorMessage(
-          'Form activation is pending. Please email directly at karanray444@muse.ai'
-        );
-      } else {
-        throw new Error(data.message || 'Could not send right now.');
-      }
-    } catch (err) {
-      setErrorMessage(
-        'Message could not be sent. Please email directly at karanray444@muse.ai'
-      );
-    } finally {
-      setIsSubmitting(false);
+
+    const name = (formData.get('name') || '').trim();
+    const email = (formData.get('email') || '').trim();
+    const message = (formData.get('message') || '').trim();
+    const subject = (formData.get('subject') || '').trim();
+
+    // Validate BEFORE optimistic success so invalid input never shows "sent"
+    if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setErrorMessage('Please fill your name, a valid email and a message.');
+      return;
     }
+
+    // Optimistic UI: FormSubmit can take ~50s to respond, so show success
+    // instantly and deliver in the background (keepalive survives navigation).
+    setErrorMessage('');
+    setSubmitted(true);
+    form.reset();
+
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 60000);
+    fetch('https://formsubmit.co/ajax/karanray444@muse.ai', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      keepalive: true,
+      signal: controller.signal,
+      body: JSON.stringify({
+        name,
+        email,
+        subject: subject || `Portfolio message from ${name}`,
+        message,
+        _subject: `Portfolio message from ${name}`,
+        _template: 'table',
+      }),
+    })
+      .then(async (res) => {
+        const data = await res.json().catch(() => ({}));
+        if (!(res.ok && (data.success === 'true' || data.success === true))) {
+          throw new Error(data.message || 'Could not send right now.');
+        }
+      })
+      .catch(() => {
+        // Honest failure note if background delivery ultimately fails
+        setErrorMessage(
+          'Delivery hit a snag. Please email directly at karanray444@muse.ai'
+        );
+      })
+      .finally(() => clearTimeout(timeout));
   };
 
   return (
@@ -160,6 +173,11 @@ export const Contact = () => {
             <p className="text-sm text-gray-600 font-medium mb-6">
               Thanks for reaching out, Karan will get back to you shortly.
             </p>
+            {errorMessage && (
+              <div className="p-3 mb-6 bg-red-50 border border-red-200 text-red-700 text-xs font-semibold rounded-xl">
+                ⚠️ {errorMessage}
+              </div>
+            )}
             <button
               type="button"
               onClick={() => setSubmitted(false)}
@@ -234,38 +252,9 @@ export const Contact = () => {
 
             <button
               type="submit"
-              disabled={isSubmitting}
-              className={`w-full bg-[#a31515] hover:bg-[#7a0f0f] text-white py-3.5 rounded-xl font-bold uppercase text-xs tracking-widest transition-all duration-300 shadow-[0_4px_15px_rgba(163,21,21,0.3)] hover:shadow-[0_6px_20px_rgba(163,21,21,0.5)] cursor-pointer mt-2 flex items-center justify-center gap-2 ${
-                isSubmitting ? 'opacity-70 cursor-not-allowed' : ''
-              }`}
+              className="w-full bg-[#a31515] hover:bg-[#7a0f0f] text-white py-3.5 rounded-xl font-bold uppercase text-xs tracking-widest transition-all duration-300 shadow-[0_4px_15px_rgba(163,21,21,0.3)] hover:shadow-[0_6px_20px_rgba(163,21,21,0.5)] cursor-pointer mt-2 flex items-center justify-center gap-2"
             >
-              {isSubmitting ? (
-                <>
-                  <svg
-                    className="animate-spin h-4 w-4 text-white"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                  >
-                    <circle
-                      className="opacity-25"
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      strokeWidth="4"
-                    ></circle>
-                    <path
-                      className="opacity-75"
-                      fill="currentColor"
-                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                    ></path>
-                  </svg>
-                  <span>Sending Web-Message...</span>
-                </>
-              ) : (
-                'Send Message'
-              )}
+              Send Message
             </button>
           </form>
         )}
