@@ -2,7 +2,8 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
-import { image1, image2, web1, spydy } from '../assets.js';
+import { image1, web1, spydy } from '../assets.js';
+import { hoverPhoto } from '../hoverPhoto.js';
 
 
 export const Hero = () => {
@@ -302,12 +303,16 @@ export const Hero = () => {
         onTouchEnd={handleTouchEnd}
         onTouchCancel={handleTouchEnd}
       >
-        {/* Bottom Identity Layer (Normal Face with Spidey Suit) */}
-        <img
-          src={image2}
-          alt="Bottom Identity Layer"
-          className="absolute inset-0 w-full h-full object-cover object-[center_20%] md:object-center pointer-events-none z-10"
-        />
+        {/* Bottom Identity Layer: Karan's original photo, revealed by the spotlight.
+            Sized/positioned so his face lines up with the Spidey mask above it. */}
+        <div className="absolute inset-0 bg-[#b7bcc7] pointer-events-none z-10 overflow-hidden">
+          <img
+            src={hoverPhoto}
+            alt="Karan Rajbhar"
+            className="absolute left-1/2 -translate-x-1/2 h-[84%] w-auto max-w-none object-cover object-center"
+            style={{ top: '-5%' }}
+          />
+        </div>
 
         {/* Top Mask Layer (Full Masked Spider-Man) */}
         <img

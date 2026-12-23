@@ -60,16 +60,44 @@ export const Contact = () => {
     return () => ctx.revert();
   }, []);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const formData = new FormData(e.target);
-    const subject = encodeURIComponent(`Portfolio message from ${formData.get('name')}`);
-    const body = encodeURIComponent(`${formData.get('message')}
-
-From: ${formData.get('name')} <${formData.get('email')}>`);
-    window.location.href = `mailto:karanrajbhar.web@gmail.com?subject=${subject}&body=${body}`;
-    setSubmitted(true);
-    e.target.reset();
+    const form = e.target;
+    const formData = new FormData(form);
+    if (formData.get('_honey')) return; // honeypot: silently drop bots
+    setIsSubmitting(true);
+    setErrorMessage('');
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/karanray444@muse.ai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: formData.get('name'),
+          email: formData.get('email'),
+          subject: formData.get('subject') || `Portfolio message from ${formData.get('name')}`,
+          message: formData.get('message'),
+          _subject: `Portfolio message from ${formData.get('name')}`,
+          _template: 'table',
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && (data.success === 'true' || data.success === true)) {
+        setSubmitted(true);
+        form.reset();
+      } else if ((data.message || '').toLowerCase().includes('activation')) {
+        setErrorMessage(
+          'Form activation is pending. Please email directly at karanray444@muse.ai'
+        );
+      } else {
+        throw new Error(data.message || 'Could not send right now.');
+      }
+    } catch (err) {
+      setErrorMessage(
+        'Message could not be sent. Please email directly at karanray444@muse.ai'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -177,6 +205,20 @@ From: ${formData.get('name')} <${formData.get('email')}>`);
               </div>
             </div>
 
+            <input type="text" name="_honey" className="hidden" tabIndex="-1" autoComplete="off" aria-hidden="true" />
+
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-bold uppercase tracking-wider text-gray-600">
+                Subject
+              </label>
+              <input
+                name="subject"
+                type="text"
+                placeholder="Job opportunity / Project enquiry"
+                className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-base sm:text-sm font-medium focus:outline-none focus:border-[#a31515] focus:ring-1 focus:ring-[#a31515] transition-all"
+              />
+            </div>
+
             <div className="flex flex-col gap-1.5">
               <label className="text-xs font-bold uppercase tracking-wider text-gray-600">
                 Message
@@ -234,8 +276,8 @@ From: ${formData.get('name')} <${formData.get('email')}>`);
             <span>📍 Surat, Gujarat, India</span>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 w-full sm:w-auto">
-            <a href="mailto:karanrajbhar.web@gmail.com" className="hover:text-[#a31515] transition-colors break-all py-1 w-full sm:w-auto">
-              karanrajbhar.web@gmail.com
+            <a href="mailto:karanray444@muse.ai" className="hover:text-[#a31515] transition-colors break-all py-1 w-full sm:w-auto">
+              karanray444@muse.ai
             </a>
             <span>•</span>
             <a href="https://github.com/KaranRay444" target="_blank" rel="noreferrer" className="hover:text-[#a31515] transition-colors">GitHub</a>
