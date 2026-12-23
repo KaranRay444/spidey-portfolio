@@ -273,6 +273,8 @@ export const Contact = () => {
             <a href="https://github.com/KaranRay444" target="_blank" rel="noreferrer" className="hover:text-[#a31515] transition-colors">GitHub</a>
             <span>•</span>
             <a href="https://www.linkedin.com/in/karanray444/" target="_blank" rel="noreferrer" className="hover:text-[#a31515] transition-colors">LinkedIn</a>
+            <span>•</span>
+            <a href="https://www.instagram.com/karanray444/" target="_blank" rel="noreferrer" className="hover:text-[#a31515] transition-colors">Instagram @karanray444</a>
           </div>
         </div>
       </div>
