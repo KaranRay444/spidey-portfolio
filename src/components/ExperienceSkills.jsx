@@ -58,26 +58,26 @@ export const ExperienceSkills = () => {
     <section
       id="experience"
       ref={containerRef}
-      className="relative py-32 bg-white overflow-hidden border-b border-slate-200"
+      className="relative py-16 md:py-32 bg-white overflow-hidden border-b border-slate-200"
     >
       <CornerWeb position="top-left" className="opacity-20" />
       <CornerWeb position="bottom-right" className="opacity-20" />
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 relative z-10">
         
         {/* Section Header */}
-        <div className="mb-20">
-          <div className="flex items-center gap-2 text-xs font-mono font-bold tracking-widest text-rose-600 uppercase mb-3">
+        <div className="mb-10 md:mb-20">
+          <div className="flex items-center gap-2 text-[11px] sm:text-xs font-mono font-bold tracking-wider sm:tracking-widest text-rose-600 uppercase mb-3">
             <Briefcase className="w-4 h-4 text-rose-600" />
             <span>// 03 TRACK RECORD & TIMELINE</span>
           </div>
-          <h2 className="font-syne font-extrabold text-4xl sm:text-6xl uppercase tracking-tight text-obsidian">
+          <h2 className="font-syne font-extrabold text-[28px] leading-tight sm:text-6xl uppercase tracking-tight text-obsidian">
             EXPERIENCE <span className="text-rose-600">CHRONOLOGY.</span>
           </h2>
         </div>
 
         {/* Timeline Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
           {/* Left Column: Timeline items */}
           <div ref={timelineRef} className="lg:col-span-8 space-y-8 relative">
@@ -88,7 +88,7 @@ export const ExperienceSkills = () => {
             {PORTFOLIO_DATA.experience.map((item, idx) => (
               <div
                 key={idx}
-                className="timeline-item relative pl-12 sm:pl-16 group"
+                className="timeline-item relative pl-10 sm:pl-16 group"
               >
                 {/* Node Dot with Ping effect */}
                 <div className="absolute left-2 sm:left-4 top-1.5 w-4 h-4 rounded-full bg-white border-2 border-rose-600 shadow-sm flex items-center justify-center -translate-x-1/2 group-hover:scale-125 group-hover:border-obsidian transition-all">
@@ -96,7 +96,7 @@ export const ExperienceSkills = () => {
                 </div>
 
                 {/* Content Box */}
-                <div className="p-6 sm:p-8 rounded-2xl bg-[#F8F9FA] border border-slate-200/90 group-hover:border-rose-300 group-hover:shadow-crimson-glow transition-all duration-300">
+                <div className="p-5 sm:p-8 rounded-2xl bg-[#F8F9FA] border border-slate-200/90 group-hover:border-rose-300 group-hover:shadow-crimson-glow transition-all duration-300">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                     <span className="font-mono text-xs font-bold text-rose-600 tracking-wider">
                       {item.period}
@@ -106,7 +106,7 @@ export const ExperienceSkills = () => {
                     </span>
                   </div>
 
-                  <h3 className="font-syne font-bold text-xl sm:text-2xl text-obsidian mb-3">
+                  <h3 className="font-syne font-bold text-lg sm:text-2xl text-obsidian mb-3">
                     {item.role}
                   </h3>
 
@@ -131,7 +131,7 @@ export const ExperienceSkills = () => {
 
           {/* Right Column: Working principles & education */}
           <div className="lg:col-span-4 space-y-6">
-            <div className="glass-panel p-8 rounded-3xl border border-slate-200 shadow-obsidian-glass space-y-6">
+            <div className="glass-panel p-5 sm:p-8 rounded-3xl border border-slate-200 shadow-obsidian-glass space-y-6">
               <div className="flex items-center gap-2 text-xs font-mono font-bold tracking-wider text-rose-600 uppercase">
                 <Award className="w-4 h-4 text-rose-600" />
                 <span>WORKING PRINCIPLES & EDUCATION</span>

@@ -293,7 +293,7 @@ export const Hero = () => {
       {/* Hero Section with Interactive Spotlight Mask */}
       <section
         ref={sectionRef}
-        className="relative w-full h-screen overflow-hidden flex items-center justify-center cursor-crosshair touch-pan-y"
+        className="relative w-full h-[100svh] md:h-screen overflow-hidden flex items-center justify-center cursor-crosshair touch-pan-y"
         onMouseMove={handleMouseMove}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
@@ -334,8 +334,8 @@ export const Hero = () => {
 
         {/* Floating Mobile Guidance Pill */}
         <div
-          className={`md:hidden absolute top-20 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-red-500/50 shadow-[0_4px_16px_rgba(220,38,38,0.4)] pointer-events-none transition-all duration-700 ${
-            hasInteracted ? 'opacity-0 -translate-y-2 pointer-events-none' : 'opacity-100 translate-y-0 animate-bounce'
+          className={`md:hidden absolute top-20 left-0 right-0 mx-auto w-max max-w-[92vw] z-40 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-red-500/50 shadow-[0_4px_16px_rgba(220,38,38,0.4)] pointer-events-none transition-all duration-700 ${
+            hasInteracted ? 'opacity-0 pointer-events-none' : 'opacity-100 translate-y-0 animate-bounce'
           }`}
         >
           <span className="w-2 h-2 rounded-full bg-red-500 animate-ping shrink-0" />
@@ -345,17 +345,17 @@ export const Hero = () => {
         </div>
 
         {/* Left Side Floating Hero Typography & Buttons */}
-        <div className="absolute bottom-8 sm:bottom-12 md:bottom-auto md:top-1/2 md:-translate-y-1/2 left-6 md:left-12 lg:left-24 z-30 flex flex-col gap-2 sm:gap-3 pointer-events-none drop-shadow-md max-w-lg w-full">
+        <div className="absolute bottom-6 sm:bottom-12 md:bottom-auto md:top-1/2 md:-translate-y-1/2 left-5 right-5 sm:left-6 sm:right-auto md:left-12 lg:left-24 z-30 flex flex-col gap-2 sm:gap-3 pointer-events-none drop-shadow-md max-w-lg w-auto sm:w-full">
           <span
             ref={subtitleRef}
-            className="text-[#a31515] font-bold uppercase text-[11px] sm:text-xs md:text-sm tracking-[0.2em] opacity-0"
+            className="text-[#a31515] font-bold uppercase text-[10px] sm:text-xs md:text-sm tracking-[0.14em] sm:tracking-[0.2em] opacity-0"
           >
             Data Analyst & Backend Developer
           </span>
 
           <h1
             ref={titleRef}
-            className="text-gray-900 text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter leading-none opacity-0 italic uppercase"
+            className="text-gray-900 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter leading-none opacity-0 italic uppercase"
             style={{ textShadow: '2px 2px 0px #ef4444, 5px 5px 0px #a31515' }}
           >
             KARAN
@@ -363,10 +363,10 @@ export const Hero = () => {
             RAJBHAR.
           </h1>
 
-          <div ref={buttonsRef} className="flex flex-wrap items-center gap-3 sm:gap-4 mt-3 sm:mt-6 pointer-events-auto">
+          <div ref={buttonsRef} className="flex flex-wrap items-center gap-2.5 sm:gap-4 mt-3 sm:mt-6 pointer-events-auto">
             <a
               href="#projects"
-              className="relative overflow-hidden bg-[#a31515] hover:bg-[#7a0f0f] text-white px-5 sm:px-7 py-2.5 sm:py-3 rounded-lg font-bold text-xs sm:text-sm tracking-wide transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_20px_rgba(163,21,21,0.4)] cursor-pointer uppercase border border-[#a31515]"
+              className="relative overflow-hidden bg-[#a31515] hover:bg-[#7a0f0f] text-white px-3 sm:px-7 py-3 sm:py-3 rounded-lg font-bold text-[11px] sm:text-sm whitespace-nowrap flex-1 sm:flex-none text-center min-h-[44px] flex items-center justify-center tracking-wide transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_20px_rgba(163,21,21,0.4)] cursor-pointer uppercase border border-[#a31515]"
             >
               Explore Projects
             </a>
@@ -374,7 +374,7 @@ export const Hero = () => {
             <a
               href="https://github.com/KaranRay444" target="_blank" rel="noreferrer"
               download
-              className="flex items-center gap-2 text-white bg-gray-900 hover:bg-black px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg font-bold transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_10px_20px_rgba(0,0,0,0.2)] uppercase text-xs sm:text-sm group"
+              className="flex items-center gap-2 text-white bg-gray-900 hover:bg-black px-3 sm:px-6 py-3 sm:py-3 rounded-lg font-bold transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_10px_20px_rgba(0,0,0,0.2)] uppercase text-[11px] sm:text-sm whitespace-nowrap group flex-1 sm:flex-none justify-center min-h-[44px]"
             >
               <svg className="w-4 h-4 fill-current transition-transform group-hover:scale-110" viewBox="0 0 24 24">
                 <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
@@ -387,7 +387,7 @@ export const Hero = () => {
 
       {/* Crossed Dual Marquees Section */}
       <section
-        className="relative w-full h-[20vh] md:h-[30vh] bg-white overflow-hidden flex items-center justify-center z-40"
+        className="relative w-full h-[18vh] md:h-[30vh] bg-white overflow-hidden flex items-center justify-center z-40"
         onMouseEnter={handleMarqueeEnter}
         onMouseLeave={handleMarqueeLeave}
       >

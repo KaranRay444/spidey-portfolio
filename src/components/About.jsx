@@ -129,7 +129,7 @@ export const About = () => {
     <section
       id="about"
       ref={sectionRef}
-      className="relative w-full min-h-screen bg-gray-50 text-gray-900 py-24 flex items-center justify-center overflow-hidden"
+      className="relative w-full min-h-screen bg-gray-50 text-gray-900 py-14 md:py-24 flex items-center justify-center overflow-hidden"
     >
       {/* Hanging Top Left Web */}
       <div
@@ -140,7 +140,7 @@ export const About = () => {
         <img
           src={web1}
           alt="Hanging Web"
-          className="bg-web-left w-64 h-64 md:w-96 md:h-96 object-contain -mt-12 opacity-[0.12] mix-blend-multiply"
+          className="bg-web-left w-44 h-44 sm:w-64 sm:h-64 md:w-96 md:h-96 object-contain -mt-12 opacity-[0.12] mix-blend-multiply"
         />
       </div>
 
@@ -153,14 +153,14 @@ export const About = () => {
         <img
           src={web1}
           alt="Hanging Web"
-          className="bg-web-right w-56 h-56 md:w-80 md:h-80 object-contain -mt-10 opacity-[0.12] mix-blend-multiply"
+          className="bg-web-right w-40 h-40 sm:w-56 sm:h-56 md:w-80 md:h-80 object-contain -mt-10 opacity-[0.12] mix-blend-multiply"
         />
       </div>
 
-      <div className="container mx-auto px-6 md:px-12 lg:px-24 flex flex-col-reverse lg:flex-row items-center lg:items-start gap-12 lg:gap-20 z-10 relative">
+      <div className="container mx-auto px-5 sm:px-6 md:px-12 lg:px-24 flex flex-col-reverse lg:flex-row items-center lg:items-start gap-6 md:gap-12 lg:gap-20 z-10 relative">
         
         {/* Left Column Content */}
-        <div className="flex-1 flex flex-col gap-6 mt-10 lg:mt-0 relative z-20">
+        <div className="flex-1 flex flex-col gap-5 md:gap-6 mt-2 md:mt-10 lg:mt-0 w-full relative z-20">
           <div className="overflow-hidden">
             <span
               ref={eyebrowRef}
@@ -174,7 +174,7 @@ export const About = () => {
           <div className="overflow-hidden py-2">
             <h2
               ref={nameRef}
-              className="text-4xl md:text-5xl lg:text-7xl font-black tracking-tighter uppercase italic text-gray-900"
+              className="text-[32px] leading-tight sm:text-4xl md:text-5xl lg:text-7xl font-black tracking-tighter uppercase italic text-gray-900"
               style={{ textShadow: '2px 2px 0px #fca5a5' }}
             >
               Karan Rajbhar.
@@ -183,7 +183,7 @@ export const About = () => {
 
           <div
             ref={paragraphsRef}
-            className="flex flex-col gap-6 text-gray-700 text-base md:text-lg leading-relaxed max-w-xl font-medium mt-2"
+            className="flex flex-col gap-4 md:gap-6 text-gray-700 text-[15px] sm:text-base md:text-lg leading-relaxed max-w-xl font-medium mt-2"
             style={{ perspective: '1000px' }}
           >
             <p className="origin-bottom">
@@ -203,7 +203,7 @@ export const About = () => {
               {techStack.map((tech) => (
                 <div
                   key={tech}
-                  className="tech-pill px-5 py-2.5 border border-[#a31515]/30 bg-white text-[#a31515] rounded-xl text-sm font-bold tracking-wider hover:bg-[#a31515] hover:text-white hover:border-[#a31515] shadow-sm hover:shadow-[0_8px_20px_rgba(163,21,21,0.3)] transition-colors duration-300 cursor-default"
+                  className="tech-pill px-4 py-2 md:px-5 md:py-2.5 border border-[#a31515]/30 bg-white text-[#a31515] rounded-xl text-[13px] md:text-sm font-bold tracking-wider hover:bg-[#a31515] hover:text-white hover:border-[#a31515] shadow-sm hover:shadow-[0_8px_20px_rgba(163,21,21,0.3)] transition-colors duration-300 cursor-default"
                 >
                   {tech}
                 </div>
@@ -213,10 +213,10 @@ export const About = () => {
         </div>
 
         {/* Right Column: Hanging Profile Image with Thread */}
-        <div className="flex-1 relative flex justify-center items-start min-h-[550px] w-full pt-0">
+        <div className="flex-1 relative flex justify-center items-start min-h-[380px] sm:min-h-[460px] md:min-h-[550px] w-full pt-0">
           <div ref={profileContainerRef} className="flex flex-col items-center z-30 group">
-            <div className="w-[2px] h-[200px] md:h-[350px] bg-gradient-to-b from-transparent via-[#a31515]/60 to-[#a31515]" />
-            <div className="glow-frame relative w-64 h-64 md:w-[340px] md:h-[340px] rounded-full border-[6px] border-[#a31515] p-2 bg-white shadow-2xl transition-transform duration-500 group-hover:scale-105">
+            <div className="w-[2px] h-[110px] sm:h-[160px] md:h-[350px] bg-gradient-to-b from-transparent via-[#a31515]/60 to-[#a31515]" />
+            <div className="glow-frame relative w-60 h-60 sm:w-64 sm:h-64 md:w-[340px] md:h-[340px] rounded-full border-[6px] border-[#a31515] p-2 bg-white shadow-2xl transition-transform duration-500 group-hover:scale-105">
               <img
                 src={hoverPhoto}
                 alt="Karan Rajbhar Profile"

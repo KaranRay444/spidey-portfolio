@@ -73,7 +73,7 @@ export const Skills = () => {
     <section
       id="skills"
       ref={sectionRef}
-      className="relative w-full bg-white text-gray-900 py-16 px-6 md:px-16 lg:px-24 flex flex-col items-center justify-center overflow-hidden border-t border-gray-100"
+      className="relative w-full bg-white text-gray-900 py-14 px-4 sm:px-6 md:py-16 md:px-16 lg:px-24 flex flex-col items-center justify-center overflow-hidden border-t border-gray-100"
     >
       {/* Background Web Motif */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden z-0">
@@ -81,20 +81,20 @@ export const Skills = () => {
           ref={webRef}
           src={web1}
           alt="Background Web"
-          className="w-[600px] h-[600px] md:w-[800px] md:h-[800px] object-contain opacity-[0.04] mix-blend-multiply"
+          className="w-[380px] h-[380px] md:w-[800px] md:h-[800px] object-contain opacity-[0.04] mix-blend-multiply"
         />
       </div>
 
       {/* Hanging Spider-Man with Silk Line */}
       <div
         ref={spiderRef}
-        className="absolute top-0 right-8 md:right-16 z-30 pointer-events-none flex flex-col items-center origin-top"
+        className="absolute top-0 right-1 md:right-16 z-30 pointer-events-none flex flex-col items-center origin-top"
       >
-        <div className="w-[2px] h-16 md:h-24 bg-gradient-to-b from-transparent to-gray-400 opacity-60" />
+        <div className="w-[2px] h-10 sm:h-14 md:h-24 bg-gradient-to-b from-transparent to-gray-400 opacity-60" />
         <img
           src={spydyHang}
           alt="Hanging Spider-Man"
-          className="w-28 md:w-40 h-auto object-contain drop-shadow-lg -mt-2"
+          className="w-16 sm:w-20 md:w-40 h-auto object-contain drop-shadow-lg -mt-2"
         />
       </div>
 
@@ -117,12 +117,12 @@ export const Skills = () => {
         {skillsList.map((skill, idx) => (
           <div
             key={idx}
-            className="matrix-item group relative bg-gray-50/90 backdrop-blur-sm border border-gray-200 hover:border-[#a31515] px-5 py-3.5 rounded-xl transition-all duration-300 flex items-center justify-between cursor-pointer overflow-hidden shadow-sm hover:shadow-[0_8px_20px_rgba(163,21,21,0.15)] transform hover:-translate-y-0.5"
+            className="matrix-item group relative bg-gray-50/90 backdrop-blur-sm border border-gray-200 hover:border-[#a31515] px-4 py-3.5 md:px-5 rounded-xl transition-all duration-300 flex items-center justify-between cursor-pointer overflow-hidden shadow-sm hover:shadow-[0_8px_20px_rgba(163,21,21,0.15)] transform hover:-translate-y-0.5"
           >
             {/* Red Slide Overlay on Hover */}
             <div className="absolute inset-0 bg-[#a31515] transform -translate-x-full group-hover:translate-x-0 transition-transform duration-400 ease-out z-0" />
 
-            <div className="relative z-10 flex items-center gap-3">
+            <div className="relative z-10 flex items-center gap-3 min-w-0">
               <span className="w-2 h-2 rounded-full bg-[#a31515] group-hover:bg-white transition-colors duration-300 shadow-[0_0_8px_rgba(163,21,21,0.6)]" />
               <div className="flex flex-col">
                 <span className="text-sm md:text-base font-black uppercase tracking-tight text-gray-900 group-hover:text-white transition-colors duration-300">
@@ -134,7 +134,7 @@ export const Skills = () => {
               </div>
             </div>
 
-            <div className="relative z-10">
+            <div className="relative z-10 shrink-0 ml-2">
               <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 bg-white text-gray-700 group-hover:bg-black group-hover:text-white rounded-full transition-colors duration-300 shadow-sm">
                 {skill.level}
               </span>

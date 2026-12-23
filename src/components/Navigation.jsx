@@ -22,7 +22,7 @@ export const Navigation = () => {
           : 'bg-white/80 backdrop-blur-md border-black/5 py-4 shadow-sm'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 flex items-center justify-between">
         {/* Brand identity */}
         <a
           href="#"
@@ -30,7 +30,7 @@ export const Navigation = () => {
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className={`text-2xl font-black tracking-tighter italic uppercase group flex items-center cursor-pointer transition-colors ${
+          className={`text-xl sm:text-2xl font-black tracking-tighter italic uppercase group flex items-center cursor-pointer transition-colors ${
             scrolled || mobileMenuOpen ? 'text-white' : 'text-gray-900'
           }`}
         >
@@ -63,7 +63,7 @@ export const Navigation = () => {
         {/* Mobile menu button */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className={`md:hidden transition-colors p-1 focus:outline-none ${
+          className={`md:hidden transition-colors p-2.5 -mr-2.5 focus:outline-none ${
             scrolled || mobileMenuOpen ? 'text-gray-300 hover:text-red-500' : 'text-gray-900 hover:text-red-600'
           }`}
           aria-label="Toggle Navigation"
@@ -82,13 +82,13 @@ export const Navigation = () => {
 
       {/* Mobile Drawer Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-black/95 border-t border-red-900/30 px-6 py-6 flex flex-col gap-4 backdrop-blur-xl">
+        <div className="md:hidden bg-black/95 border-t border-red-900/30 px-5 py-4 flex flex-col gap-1 backdrop-blur-xl">
           {navItems.map((item) => (
             <a
               key={item}
               href={`#${item.toLowerCase()}`}
               onClick={() => setMobileMenuOpen(false)}
-              className="text-sm font-bold tracking-[0.2em] text-gray-300 hover:text-red-500 uppercase py-2 border-b border-gray-800 transition-colors"
+              className="text-sm font-bold tracking-[0.2em] text-gray-300 hover:text-red-500 uppercase py-3.5 border-b border-gray-800 transition-colors"
             >
               {item}
             </a>

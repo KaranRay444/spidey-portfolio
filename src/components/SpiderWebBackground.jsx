@@ -145,7 +145,7 @@ export const CornerWeb = ({ position = 'top-left', className = '' }) => {
         viewBox="0 0 200 200"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="opacity-25 hover:opacity-40 transition-opacity duration-300 stroke-slate-800"
+        className="w-[130px] h-[130px] sm:w-[180px] sm:h-[180px] md:w-[220px] md:h-[220px] opacity-25 hover:opacity-40 transition-opacity duration-300 stroke-slate-800"
       >
         {/* Radial structural threads */}
         <line x1="0" y1="0" x2="200" y2="0" strokeWidth="1.2" stroke="currentColor" strokeDasharray="3 3" />

@@ -1,0 +1,56 @@
+/* Mobile-only optimizations. Every rule is scoped to small screens
+   (or touch devices) so large-screen rendering is untouched. */
+
+@media (max-width: 767px) {
+  html,
+  body {
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    -webkit-tap-highlight-color: rgba(163, 21, 21, 0.15);
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
+  }
+
+  /* Anchor sections clear the fixed nav when jumped to */
+  section[id] {
+    scroll-margin-top: 64px;
+  }
+
+  /* Long words / emails never force horizontal scroll */
+  h1,
+  h2,
+  h3,
+  p,
+  a,
+  span {
+    overflow-wrap: break-word;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px; /* stops iOS auto-zoom on focus */
+  }
+}
+
+@media (max-width: 380px) {
+  /* Very small phones: keep section headings on one/two clean lines */
+  section h2 {
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Custom cursor is desktop-only; never show it on touch devices */
+@media (hover: none), (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
+}

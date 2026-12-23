@@ -76,7 +76,7 @@ From: ${formData.get('name')} <${formData.get('email')}>`);
     <section
       id="contact"
       ref={sectionRef}
-      className="relative w-full bg-white text-gray-900 py-16 px-6 md:px-16 lg:px-24 flex flex-col items-center justify-center overflow-hidden border-t border-gray-100"
+      className="relative w-full bg-white text-gray-900 py-14 px-4 sm:px-6 md:py-16 md:px-16 lg:px-24 flex flex-col items-center justify-center overflow-hidden border-t border-gray-100"
     >
       {/* Background Web Motif in Bottom Left */}
       <div className="absolute bottom-0 left-0 pointer-events-none overflow-hidden z-0">
@@ -84,20 +84,20 @@ From: ${formData.get('name')} <${formData.get('email')}>`);
           ref={webRef}
           src={web1}
           alt="Background Web"
-          className="w-[500px] h-[500px] md:w-[700px] md:h-[700px] object-contain opacity-[0.04] mix-blend-multiply -translate-x-1/4 translate-y-1/4"
+          className="w-[340px] h-[340px] md:w-[700px] md:h-[700px] object-contain opacity-[0.04] mix-blend-multiply -translate-x-1/4 translate-y-1/4"
         />
       </div>
 
       {/* Hanging Spider-Man in Top Right */}
       <div
         ref={spiderRef}
-        className="absolute top-0 right-8 md:right-20 z-30 pointer-events-none flex flex-col items-center origin-top"
+        className="absolute top-0 right-1 md:right-20 z-30 pointer-events-none flex flex-col items-center origin-top"
       >
-        <div className="w-[2px] h-24 md:h-36 bg-gradient-to-b from-transparent to-gray-400 opacity-60" />
+        <div className="w-[2px] h-14 sm:h-20 md:h-36 bg-gradient-to-b from-transparent to-gray-400 opacity-60" />
         <img
           src={spydyHang}
           alt="Hanging Spider-Man"
-          className="w-40 md:w-60 h-auto object-contain drop-shadow-2xl -mt-2"
+          className="w-20 sm:w-24 md:w-60 h-auto object-contain drop-shadow-2xl -mt-2"
         />
       </div>
 
@@ -119,7 +119,7 @@ From: ${formData.get('name')} <${formData.get('email')}>`);
       {/* Form Container Card */}
       <div
         ref={formCardRef}
-        className="w-full max-w-2xl bg-gray-50/90 backdrop-blur-sm border border-gray-200 p-8 rounded-2xl shadow-sm relative z-10"
+        className="w-full max-w-2xl bg-gray-50/90 backdrop-blur-sm border border-gray-200 p-5 sm:p-8 rounded-2xl shadow-sm relative z-10"
       >
         {submitted ? (
           <div className="py-12 flex flex-col items-center text-center">
@@ -159,7 +159,7 @@ From: ${formData.get('name')} <${formData.get('email')}>`);
                   name="name"
                   type="text"
                   placeholder="Peter Parker"
-                  className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-medium focus:outline-none focus:border-[#a31515] focus:ring-1 focus:ring-[#a31515] transition-all"
+                  className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-base sm:text-sm font-medium focus:outline-none focus:border-[#a31515] focus:ring-1 focus:ring-[#a31515] transition-all"
                 />
               </div>
 
@@ -172,7 +172,7 @@ From: ${formData.get('name')} <${formData.get('email')}>`);
                   name="email"
                   type="email"
                   placeholder="peter@stark.com"
-                  className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-medium focus:outline-none focus:border-[#a31515] focus:ring-1 focus:ring-[#a31515] transition-all"
+                  className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-base sm:text-sm font-medium focus:outline-none focus:border-[#a31515] focus:ring-1 focus:ring-[#a31515] transition-all"
                 />
               </div>
             </div>
@@ -186,7 +186,7 @@ From: ${formData.get('name')} <${formData.get('email')}>`);
                 name="message"
                 rows="4"
                 placeholder="Let's build something amazing together..."
-                className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-medium focus:outline-none focus:border-[#a31515] focus:ring-1 focus:ring-[#a31515] transition-all resize-none"
+                className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-base sm:text-sm font-medium focus:outline-none focus:border-[#a31515] focus:ring-1 focus:ring-[#a31515] transition-all resize-none"
               />
             </div>
 
@@ -229,12 +229,12 @@ From: ${formData.get('name')} <${formData.get('email')}>`);
         )}
 
         {/* Direct Contact info footer */}
-        <div className="mt-8 pt-6 border-t border-gray-200/80 flex flex-wrap items-center justify-between gap-4 text-xs font-semibold text-gray-500">
+        <div className="mt-8 pt-6 border-t border-gray-200/80 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 text-xs font-semibold text-gray-500">
           <div className="flex items-center gap-2">
             <span>📍 Surat, Gujarat, India</span>
           </div>
-          <div className="flex items-center gap-4">
-            <a href="mailto:karanrajbhar.web@gmail.com" className="hover:text-[#a31515] transition-colors">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 w-full sm:w-auto">
+            <a href="mailto:karanrajbhar.web@gmail.com" className="hover:text-[#a31515] transition-colors break-all py-1 w-full sm:w-auto">
               karanrajbhar.web@gmail.com
             </a>
             <span>•</span>

@@ -34,13 +34,6 @@ export const Projects = () => {
       tags: ['JavaScript', 'WebSockets', 'Networking'],
       link: 'https://github.com/KaranRay444',
     },
-    {
-      title: 'Spidey Portfolio',
-      description:
-        'This portfolio — flashlight spotlight mask, crossed marquees, corner spider webs and GSAP scroll animations, built with React, Vite and Tailwind CSS.',
-      tags: ['React', 'Vite', 'Tailwind CSS', 'GSAP'],
-      link: 'https://github.com/KaranRay444/spidey-portfolio',
-    },
   ];
 
   useEffect(() => {
@@ -105,7 +98,7 @@ export const Projects = () => {
     <section
       id="projects"
       ref={sectionRef}
-      className="relative w-full bg-white text-gray-900 py-16 px-6 md:px-16 lg:px-24 flex flex-col items-center justify-center overflow-hidden border-t border-gray-100"
+      className="relative w-full bg-white text-gray-900 pt-14 pb-28 px-4 sm:px-6 md:py-16 md:px-16 lg:px-24 flex flex-col items-center justify-center overflow-hidden border-t border-gray-100"
     >
       {/* Background Web Motif on Top Right */}
       <div className="absolute top-0 right-0 pointer-events-none overflow-hidden z-0">
@@ -113,16 +106,16 @@ export const Projects = () => {
           ref={webRef}
           src={web1}
           alt="Background Web"
-          className="w-[500px] h-[500px] md:w-[700px] md:h-[700px] object-contain opacity-[0.04] mix-blend-multiply translate-x-1/4 -translate-y-1/4"
+          className="w-[340px] h-[340px] md:w-[700px] md:h-[700px] object-contain opacity-[0.04] mix-blend-multiply translate-x-1/4 -translate-y-1/4"
         />
       </div>
 
       {/* Standing Spider-Man Character in Bottom Left */}
-      <div ref={spiderRef} className="absolute bottom-0 left-4 md:left-12 z-30 pointer-events-none">
+      <div ref={spiderRef} className="absolute bottom-0 left-2 md:left-12 z-30 pointer-events-none">
         <img
           src={spydyStand}
           alt="Standing Spider-Man"
-          className="w-32 md:w-48 h-auto object-contain drop-shadow-2xl"
+          className="w-20 sm:w-24 md:w-48 h-auto object-contain drop-shadow-2xl"
         />
       </div>
 
@@ -148,7 +141,7 @@ export const Projects = () => {
             href={project.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="project-item group relative bg-gray-50/90 backdrop-blur-sm border border-gray-200 hover:border-[#a31515] p-6 rounded-2xl transition-all duration-300 flex flex-col justify-between cursor-pointer overflow-hidden shadow-sm hover:shadow-[0_10px_25px_rgba(163,21,21,0.15)] transform hover:-translate-y-1"
+            className="project-item group relative bg-gray-50/90 backdrop-blur-sm border border-gray-200 hover:border-[#a31515] p-5 md:p-6 rounded-2xl transition-all duration-300 flex flex-col justify-between cursor-pointer overflow-hidden shadow-sm hover:shadow-[0_10px_25px_rgba(163,21,21,0.15)] transform hover:-translate-y-1"
           >
             {/* Top red sliding bar */}
             <div className="absolute top-0 left-0 w-full h-1 bg-[#a31515] transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out" />
