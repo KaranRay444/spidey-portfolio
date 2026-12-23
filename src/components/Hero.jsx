@@ -2,6 +2,8 @@ import { useRef } from 'react';
 import CanvasBackground from './CanvasBackground.jsx';
 import Skyline from './Skyline.jsx';
 import SpiderEmblem from './SpiderEmblem.jsx';
+import SpiderWeb from './SpiderWeb.jsx';
+import SpideyFigure from './SpideyFigure.jsx';
 import { profile } from '../data/content.js';
 
 // Spotlight hero: moving the cursor (or finger) reveals the "masked"
@@ -32,6 +34,10 @@ export default function Hero() {
         aria-hidden="true"
       />
       <CanvasBackground />
+      {/* Giant spider web + hanging web-slinger */}
+      <SpiderWeb className="pointer-events-none absolute -right-40 -top-40 z-[6] h-[720px] w-[720px] animate-[spin_90s_linear_infinite]" opacity={0.5} />
+      <SpiderWeb className="pointer-events-none absolute -left-56 bottom-24 z-[6] h-[520px] w-[520px]" opacity={0.28} />
+      <SpideyFigure className="pointer-events-none absolute right-2 top-0 z-[25] h-[430px] w-auto drop-shadow-[0_18px_30px_rgba(225,29,46,0.35)] sm:right-10 sm:h-[540px] lg:right-24" />
 
       {/* Base layer: the everyday identity */}
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 pb-56 pt-10">
