@@ -304,13 +304,17 @@ export const Hero = () => {
         onTouchCancel={handleTouchEnd}
       >
         {/* Bottom Identity Layer: Karan's original photo, revealed by the spotlight.
-            Sized/positioned so his face lines up with the Spidey mask above it. */}
+            Aligned to the avatar/mask above (mask is the fixed reference):
+            photo height 101% + top -8.1% puts his eye line exactly on the mask
+            eye line and hair-to-chin height equal to the mask head height at any
+            viewport (both layers scale with hero height); translate-x -52%
+            centres his face (face centre sits at 52% of the photo width). */}
         <div className="absolute inset-0 bg-[#b7bcc7] pointer-events-none z-10 overflow-hidden">
           <img
             src={hoverPhoto}
             alt="Karan Rajbhar"
-            className="absolute left-1/2 -translate-x-1/2 h-[84%] w-auto max-w-none object-cover object-center"
-            style={{ top: '-5%' }}
+            className="absolute left-1/2 translate-x-[-52%] h-[101%] w-auto max-w-none object-cover object-center"
+            style={{ top: '-8.1%' }}
           />
         </div>
 
