@@ -1,0 +1,75 @@
+export const PORTFOLIO_DATA = {
+  personal: {
+    name: "KARAN RAJBHAR",
+    role: "DATA ANALYST & BACKEND DEVELOPER",
+    location: "Surat, Gujarat, India",
+    email: "karanrajbhar.web@gmail.com",
+    github: "https://github.com/KaranRay444",
+    linkedin: "https://www.linkedin.com/in/karanray444/",
+    education: [
+      {
+        degree: "Bachelor of Computer Applications (BCA)",
+        institution: "Veer Narmad South Gujarat University (VNSGU)",
+        year: "2025",
+      },
+    ],
+  },
+  technologies: [
+    { name: "SQL", category: "data" },
+    { name: "Google BigQuery", category: "data" },
+    { name: "Node.js & Express", category: "backend" },
+    { name: "MongoDB", category: "database" },
+    { name: "REST APIs", category: "backend" },
+    { name: "JavaScript", category: "languages" },
+    { name: "Git & GitHub", category: "tools" },
+  ],
+  projects: [
+    {
+      id: "sales-analytics-api",
+      title: "SALES ANALYTICS API + DASHBOARD",
+      description: "CSV import with row-level validation, analytics REST APIs and a chart dashboard backed by PostgreSQL, with automated tests and CI.",
+      tags: ["Node.js", "Express", "PostgreSQL"],
+      github: "https://github.com/KaranRay444/sales-analytics-api",
+      live: "https://github.com/KaranRay444/sales-analytics-api",
+    },
+    {
+      id: "cozio",
+      title: "COZIO",
+      description: "Full-stack listings web application with authentication and MongoDB, deployed on Render.",
+      tags: ["Node.js", "Express", "MongoDB"],
+      github: "https://github.com/KaranRay444/cozio",
+      live: "https://cozio.onrender.com/",
+    },
+    {
+      id: "lancall",
+      title: "LANCALL",
+      description: "Local-network IP calling app for phones, Windows and web, built and tested locally.",
+      tags: ["JavaScript", "WebSockets"],
+      github: "https://github.com/KaranRay444",
+      live: "https://github.com/KaranRay444",
+    },
+  ],
+  experience: [
+    {
+      period: "FEB 2026 — PRESENT",
+      role: "Data Analyst",
+      company: "SURAT, GUJARAT",
+      description: "Build SQL and BigQuery reporting pipelines for recurring business reports. Clean and validate incoming data so reports stay accurate, and turn raw operational data into clear, decision-ready summaries.",
+      skills: ["SQL", "BigQuery", "Data Cleaning", "Data Validation", "Reporting"],
+    },
+    {
+      period: "2025 — PRESENT",
+      role: "Backend Developer (Projects)",
+      company: "NODE.JS / EXPRESS / MONGODB",
+      description: "Build and ship full-stack projects end to end: REST APIs with authentication, a live listings platform on Render, a sales analytics API with tests and CI, and a local-network calling app.",
+      skills: ["Node.js", "Express", "MongoDB", "REST APIs", "Git & GitHub"],
+    },
+    {
+      period: "2025",
+      role: "Bachelor of Computer Applications (BCA)",
+      company: "VEER NARMAD SOUTH GUJARAT UNIVERSITY",
+      description: "Graduated in 2025. Immediate joiner, open to Data Analyst and Backend / Node.js roles in Surat, Gujarat and remote.",
+      skills: ["JavaScript", "HTML & CSS", "Bootstrap", "EJS"],
+    },
+  ],
+};
