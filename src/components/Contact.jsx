@@ -76,26 +76,27 @@ export const Contact = () => {
       return;
     }
 
-    // Optimistic UI: FormSubmit can take ~50s to respond, so show success
-    // instantly and deliver in the background (keepalive survives navigation).
+    // Optimistic UI: show success instantly, deliver via Web3Forms in the
+    // background (keepalive survives navigation). Web3Forms mails
+    // karanray444@muse.ai within seconds.
     setErrorMessage('');
     setSubmitted(true);
     form.reset();
 
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 60000);
-    fetch('https://formsubmit.co/ajax/karanray444@muse.ai', {
+    const timeout = setTimeout(() => controller.abort(), 30000);
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       keepalive: true,
       signal: controller.signal,
       body: JSON.stringify({
+        access_key: 'b9880124-b1ab-43ae-acb0-51beffa1bcb0',
         name,
         email,
         subject: subject || `Portfolio message from ${name}`,
         message,
-        _subject: `Portfolio message from ${name}`,
-        _template: 'table',
+        from_name: 'Portfolio Contact Form',
       }),
     })
       .then(async (res) => {
