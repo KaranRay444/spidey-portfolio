@@ -26,7 +26,8 @@ export const Projects = () => {
       description:
         'Restaurant QR ordering system with a live kitchen display (KOT), role-based staff views and real-time order tracking from table to bill.',
       tags: ['Node.js', 'TypeScript', 'PostgreSQL', 'Socket.io'],
-      status: 'In development',
+      link: 'https://tableturn-9ytc.onrender.com',
+      github: 'https://github.com/KaranRay444/tableturn',
     },
     {
       title: 'DocuAsk',
@@ -224,6 +225,27 @@ export const Projects = () => {
               className="mt-4 inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-widest text-[#a31515] hover:underline"
             >
               Read case study
+              <span aria-hidden="true">→</span>
+            </span>
+            ) : project.github ? (
+            <span
+              role="link"
+              tabIndex={0}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                window.open(project.github, '_blank', 'noopener,noreferrer');
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  window.open(project.github, '_blank', 'noopener,noreferrer');
+                }
+              }}
+              className="mt-4 inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-widest text-[#a31515] hover:underline"
+            >
+              View on GitHub
               <span aria-hidden="true">→</span>
             </span>
             ) : (
