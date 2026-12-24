@@ -22,6 +22,20 @@ export const Projects = () => {
       caseStudy: '/projects/sales-analytics-api.html',
     },
     {
+      title: 'TableTurn',
+      description:
+        'Restaurant QR ordering system with a live kitchen display (KOT), role-based staff views and real-time order tracking from table to bill.',
+      tags: ['Node.js', 'TypeScript', 'PostgreSQL', 'Socket.io'],
+      status: 'In development',
+    },
+    {
+      title: 'DocuAsk',
+      description:
+        'AI document assistant that answers questions from uploaded PDFs with source citations, using vector search for grounded, verifiable responses.',
+      tags: ['Node.js', 'TypeScript', 'PostgreSQL', 'pgvector', 'Gemini AI'],
+      status: 'In development',
+    },
+    {
       title: 'Cozio',
       description:
         'Full-stack listings web application with authentication, listings management and a MongoDB-backed data layer, deployed and running in production on Render.',
@@ -138,13 +152,16 @@ export const Projects = () => {
 
       {/* Projects 2-Column Grid */}
       <div className="w-full max-w-4xl grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 z-10">
-        {projectsList.map((project, idx) => (
-          <a
+        {projectsList.map((project, idx) => {
+          const Card = project.link ? 'a' : 'div';
+          const cardProps = project.link
+            ? { href: project.link, target: '_blank', rel: 'noopener noreferrer' }
+            : {};
+          return (
+          <Card
             key={idx}
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="project-item group relative bg-gray-50/90 backdrop-blur-sm border border-gray-200 hover:border-[#a31515] p-5 md:p-6 rounded-2xl transition-all duration-300 flex flex-col justify-between cursor-pointer overflow-hidden shadow-sm hover:shadow-[0_10px_25px_rgba(163,21,21,0.15)] transform hover:-translate-y-1"
+            {...cardProps}
+            className={`project-item group relative bg-gray-50/90 backdrop-blur-sm border border-gray-200 hover:border-[#a31515] p-5 md:p-6 rounded-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-sm hover:shadow-[0_10px_25px_rgba(163,21,21,0.15)] transform hover:-translate-y-1${project.link ? ' cursor-pointer' : ''}`}
           >
             {/* Top red sliding bar */}
             <div className="absolute top-0 left-0 w-full h-1 bg-[#a31515] transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out" />
@@ -154,14 +171,20 @@ export const Projects = () => {
                 <h3 className="text-lg font-black uppercase tracking-tight text-gray-900 group-hover:text-[#a31515] transition-colors duration-300">
                   {project.title}
                 </h3>
-                <svg
-                  className="w-5 h-5 text-gray-400 group-hover:text-[#a31515] transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
+                {project.link ? (
+                  <svg
+                    className="w-5 h-5 text-gray-400 group-hover:text-[#a31515] transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                ) : (
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 bg-white border border-[#a31515]/30 text-[#a31515] rounded-md whitespace-nowrap">
+                    {project.status}
+                  </span>
+                )}
               </div>
 
               <p className="text-xs md:text-sm text-gray-600 leading-relaxed font-medium mb-6">
@@ -181,7 +204,8 @@ export const Projects = () => {
               ))}
             </div>
 
-            {/* Case study link */}
+            {/* Case study link (only for finished projects) */}
+            {project.caseStudy ? (
             <span
               role="link"
               tabIndex={0}
@@ -202,8 +226,14 @@ export const Projects = () => {
               Read case study
               <span aria-hidden="true">→</span>
             </span>
-          </a>
-        ))}
+            ) : (
+            <span className="mt-4 inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-widest text-gray-400">
+              {project.status}
+            </span>
+            )}
+          </Card>
+          );
+        })}
       </div>
     </section>
   );
