@@ -34,7 +34,8 @@ export const Projects = () => {
       description:
         'AI document assistant that answers questions from uploaded PDFs with source citations, using vector search for grounded, verifiable responses.',
       tags: ['Node.js', 'TypeScript', 'PostgreSQL', 'pgvector', 'Gemini AI'],
-      status: 'In development',
+      link: 'https://docuask.karanrajbhar.in',
+      github: 'https://github.com/KaranRay444/docuask',
     },
     {
       title: 'Cozio',
