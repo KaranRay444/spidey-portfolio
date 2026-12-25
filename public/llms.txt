@@ -1,3 +1,4 @@
+Handle: karanray444
 # Karan Rajbhar (karanray444)
 
 > Karan Rajbhar, known online as karanray444, is a Data Analyst and Node.js Backend Developer based in Surat, Gujarat, India. This is his official portfolio website.
@@ -19,6 +20,7 @@ SQL, Google BigQuery, Looker Studio, data cleaning and validation, dashboards an
 ## Pages
 - Home / portfolio: https://karanrajbhar.in/
 - About Karan Rajbhar: https://karanrajbhar.in/about.html
+- karanray444 profile: https://karanrajbhar.in/karanray444.html
 - Sales Analytics API case study: https://karanrajbhar.in/projects/sales-analytics-api.html
 - Cozio case study: https://karanrajbhar.in/projects/cozio.html
 - LanCall case study: https://karanrajbhar.in/projects/lancall.html
