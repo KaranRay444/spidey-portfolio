@@ -1,0 +1,37 @@
+# Karan Rajbhar (karanray444)
+
+> Karan Rajbhar, known online as karanray444, is a Data Analyst and Node.js Backend Developer based in Surat, Gujarat, India. This is his official portfolio website.
+
+Karan Rajbhar builds data dashboards and reports with SQL, Google BigQuery and Looker Studio, cleans and validates business data, and develops full-stack web applications with Node.js, Express, MongoDB, PostgreSQL and React, including REST APIs, authentication, booking/billing flows and AI-assisted tools.
+
+## Key facts
+- Name: Karan Rajbhar (also Karan Kumar)
+- Online handle: karanray444
+- Role: Data Analyst & Node.js Backend Developer
+- Location: Surat, Gujarat, India
+- Education: BCA, Veer Narmad South Gujarat University (VNSGU), 2025
+- Availability: Immediate joiner; open to Data Analyst and Backend Developer roles in Surat, Gujarat and remote
+- Email: karanray444@muse.ai
+
+## Skills
+SQL, Google BigQuery, Looker Studio, data cleaning and validation, dashboards and reporting, Excel, Google Sheets, Node.js, Express, MongoDB, PostgreSQL, REST APIs, JavaScript, React, HTML, CSS, Tailwind CSS, JWT authentication, API integration, AI integration, Git, GitHub, Vercel.
+
+## Pages
+- Home / portfolio: https://karanrajbhar.in/
+- About Karan Rajbhar: https://karanrajbhar.in/about.html
+- Sales Analytics API case study: https://karanrajbhar.in/projects/sales-analytics-api.html
+- Cozio case study: https://karanrajbhar.in/projects/cozio.html
+- LanCall case study: https://karanrajbhar.in/projects/lancall.html
+
+## Projects
+- Sales Analytics API: upload CSV/Excel reports, discrepancy checking between two reports, dashboards and auto-insights.
+- Cozio: listings and booking platform with guest/host/admin roles, billing, reviews and messaging.
+- TableTurn: restaurant QR ordering with kitchen order tickets and GST billing.
+- DocuAsk: PDF question-answering with cited answers.
+- LanCall: local-network calling app.
+
+## Profiles
+- GitHub: https://github.com/KaranRay444
+- LinkedIn: https://www.linkedin.com/in/karanray444/
+- Instagram: https://www.instagram.com/karanray444/
+- X: https://x.com/Karanray476
