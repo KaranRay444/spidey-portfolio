@@ -15,14 +15,25 @@ export const Skills = () => {
   const skillsList = [
     { name: 'SQL', category: 'Data', level: 'Advanced' },
     { name: 'Google BigQuery', category: 'Data', level: 'Advanced' },
+    { name: 'Looker Studio', category: 'Data', level: 'Proficient' },
+    { name: 'Excel & Google Sheets', category: 'Data', level: 'Proficient' },
     { name: 'Data Cleaning & Validation', category: 'Data', level: 'Advanced' },
+    { name: 'Dashboards & Reporting', category: 'Data', level: 'Proficient' },
     { name: 'Node.js & Express', category: 'Backend', level: 'Advanced' },
     { name: 'MongoDB', category: 'Database', level: 'Proficient' },
+    { name: 'PostgreSQL', category: 'Database', level: 'Proficient' },
     { name: 'REST API Design', category: 'Backend', level: 'Advanced' },
-    { name: 'Passport.js Auth', category: 'Backend', level: 'Proficient' },
+    { name: 'JWT & Passport.js Auth', category: 'Backend', level: 'Proficient' },
+    { name: 'API Integration', category: 'Backend', level: 'Proficient' },
     { name: 'JavaScript', category: 'Languages', level: 'Advanced' },
-    { name: 'HTML, CSS & Bootstrap', category: 'Frontend', level: 'Proficient' },
+    { name: 'React', category: 'Frontend', level: 'Basic' },
+    { name: 'HTML & CSS', category: 'Frontend', level: 'Proficient' },
+    { name: 'Tailwind CSS & Bootstrap', category: 'Frontend', level: 'Basic' },
+    { name: 'EJS Templates', category: 'Frontend', level: 'Proficient' },
     { name: 'Git & GitHub', category: 'Tools', level: 'Advanced' },
+    { name: 'Vercel & Render', category: 'Tools', level: 'Proficient' },
+    { name: 'AI Integration (Gemini/OpenAI APIs)', category: 'AI', level: 'Basic' },
+    { name: 'RAG / Document Q&A', category: 'AI', level: 'Basic' },
   ];
 
   useEffect(() => {
