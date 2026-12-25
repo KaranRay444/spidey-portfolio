@@ -36,7 +36,7 @@ export const Projects = () => {
     {
       title: 'Cozio',
       description:
-        'Full-stack listings web application with authentication, listings management and a MongoDB-backed data layer, deployed and running in production on Render.',
+        'Full-stack listings web application with authentication, listings management and a MongoDB-backed data layer, deployed and running in production on Vercel.',
       tags: ['Node.js', 'Express', 'MongoDB', 'EJS', 'Auth'],
       link: 'https://cozio.onrender.com/',
       caseStudy: '/projects/cozio.html',

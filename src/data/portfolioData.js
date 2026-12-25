@@ -49,7 +49,7 @@ export const PORTFOLIO_DATA = {
     {
       id: "cozio",
       title: "COZIO",
-      description: "Full-stack listings web application with authentication and MongoDB, deployed on Render.",
+      description: "Full-stack listings web application with authentication and MongoDB, deployed on Vercel.",
       tags: ["Node.js", "Express", "MongoDB"],
       github: "https://github.com/KaranRay444/cozio",
       live: "https://cozio.onrender.com/",
@@ -75,7 +75,7 @@ export const PORTFOLIO_DATA = {
       period: "2025 — PRESENT",
       role: "Backend Developer (Projects)",
       company: "NODE.JS / EXPRESS / MONGODB",
-      description: "Build and ship full-stack projects end to end: REST APIs with authentication, a live listings platform on Render, a sales analytics API with tests and CI, and a local-network calling app.",
+      description: "Build and ship full-stack projects end to end: REST APIs with authentication, a live listings platform on Vercel, a sales analytics API with tests and CI, and a local-network calling app.",
       skills: ["Node.js", "Express", "MongoDB", "PostgreSQL", "REST APIs", "JWT Auth", "API Integration", "AI Integration", "Git & GitHub", "Vercel", "Render"],
     },
     {
